@@ -696,6 +696,7 @@ BookingDialog.defaultProps = {
   packs: [],
   neuronasBalance: 0,
   rescheduleOf: null,
+  teacherIds: []
 }
 
 export default BookingDialog

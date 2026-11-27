@@ -1,0 +1,3 @@
+el primer commit tiene como mensaje "Punto 1", pero en realidad tiene el punto 1 y la parte de desactivar el descuento del punto 3
+el punto 2 llegue a hacer el get para obtener los profesores con los que el alumno tuvo clase, no llegue a filtrar los que no estan dentro del array para calcular el precio, 
+pero habria que hacer otro get para el cupon del profesor que tenga estado active y descontar el porcentaje al precio

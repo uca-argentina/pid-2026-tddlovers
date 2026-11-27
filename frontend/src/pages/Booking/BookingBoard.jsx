@@ -16,6 +16,7 @@ import {
   fetchMyPacks,
   fetchNeuronas,
   fetchSubjects,
+  fetchMyTeachers
 } from '../../api/client.js'
 import { formatDayLong, fromISODate, toISODate } from '../../utils/calendar.js'
 import {
@@ -120,6 +121,7 @@ class BookingBoard extends Component {
     // quedan con ese docente, y el modal ofrece reservar con el paquete.
     packs: [],
     neuronasBalance: 0,
+    teacherIds: [],
     // Los favoritos (favoriteIds, favoriteError) llegan por props desde
     // withFavorites, igual que en el Calendario y Mis reservas.
     // Los filtros, todos juntos (ver EMPTY_BOOKING_FILTERS): se leen, cuentan
@@ -195,14 +197,15 @@ class BookingBoard extends Component {
   loadStudentData() {
     const token = ++this.studentToken
     if (!this.isStudent()) {
-      this.setState({ packs: [], neuronasBalance: 0 })
+      this.setState({ packs: [], neuronasBalance: 0, teacherIds: [] })
       return
     }
-    Promise.allSettled([fetchMyPacks(), fetchNeuronas()]).then(([packs, neuronas]) => {
+    Promise.allSettled([fetchMyPacks(), fetchNeuronas(), fetchMyTeachers()]).then(([packs, neuronas, teacherIds]) => {
       if (token !== this.studentToken) return
       this.setState({
         packs: packs.status === 'fulfilled' ? packs.value : [],
         neuronasBalance: neuronas.status === 'fulfilled' ? neuronas.value.balance : 0,
+        teacherIds: teacherIds.status === 'fulfilled' ? teacherIds.value : []
       })
     })
   }
@@ -572,6 +575,7 @@ class BookingBoard extends Component {
         rescheduleOf={this.state.rescheduling}
         packs={this.getPacks()}
         neuronasBalance={this.state.neuronasBalance}
+        teacherIds={this.state.teacherIds}
         onClose={this.handleCloseDialog}
         onBooked={this.handleBooked}
       />

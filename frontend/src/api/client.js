@@ -524,6 +524,10 @@ export function fetchMyPackOffers() {
   return request('/api/teachers/me/packs')
 }
 
+export function fetchMyTeachers() {
+  return request('/api/students/me/teachers')
+}
+
 export function fetchMyDiscountOffers() {
   return request('/api/teachers/me/discounts')
 }
