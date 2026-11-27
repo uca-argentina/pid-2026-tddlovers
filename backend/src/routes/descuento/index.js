@@ -19,6 +19,22 @@ export default async function descuentosRoutes(app) {
             return reply.send(await aplicarDescuento(request.user.id, porcentaje));
           }
         );
+        app.post(
+          '/activar',
+          { onRequest: [app.requireAuth, app.csrfProtection] },
+          async (request, reply) => {
+            const {porcentaje} = request.body ?? {};
+            return reply.send(await aplicarDescuento(request.user.id, porcentaje));
+          }
+        );
+                app.post(
+          '/desactivar',
+          { onRequest: [app.requireAuth, app.csrfProtection] },
+          async (request, reply) => {
+            const {porcentaje} = request.body ?? {};
+            return reply.send(await aplicarDescuento(request.user.id, porcentaje));
+          }
+        );
 
 
 }

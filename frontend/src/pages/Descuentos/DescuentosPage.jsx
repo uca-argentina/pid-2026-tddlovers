@@ -4,7 +4,7 @@ import Banner from '../../components/Banner.jsx'
 import FavoriteButton from '../../components/FavoriteButton.jsx'
 import { ChevronLeftIcon, ClockIcon, SpinnerIcon } from '../../components/icons.jsx'
 import withViewport from '../../routes/withViewport.jsx'
-import { agregarDescuento} from '../../api/client.js'
+import { agregarDescuento, activarDescuento, desactivarDescuento} from '../../api/client.js'
 import './FavoritesPage.css'
 
 /**
@@ -72,6 +72,44 @@ class DescuentosPage extends Component {
       })
     }
   }
+    handleActivacion(){
+    if(this.state.descuento>=1 && this.state.descuento<=99){
+    const token = ++this.fetchToken
+
+    this.setState({ loading: true, error: null })
+    activarDescuento()
+      .then(() => {
+        if (token !== this.fetchToken) return
+        this.setState({loading: false })
+      })
+      .catch((error) => {
+        if (token !== this.fetchToken) return
+        this.setState({
+          loading: false,
+          error: error.message || 'No se pudieron cargar tus favoritos.',
+        })
+      })
+    }
+  }
+    handleDescativacion(){
+    if(this.state.descuento>=1 && this.state.descuento<=99){
+    const token = ++this.fetchToken
+
+    this.setState({ loading: true, error: null })
+    desactivarDescuento()
+      .then(() => {
+        if (token !== this.fetchToken) return
+        this.setState({loading: false })
+      })
+      .catch((error) => {
+        if (token !== this.fetchToken) return
+        this.setState({
+          loading: false,
+          error: error.message || 'No se pudieron cargar tus favoritos.',
+        })
+      })
+    }
+  }
   load() {
     const token = ++this.fetchToken
 
@@ -103,6 +141,8 @@ class DescuentosPage extends Component {
         onChange={(e) => this.setState({descuento: e.target.value})}
         />
         <button onClick={() => this.handleDescuento()}>Aplicar</button>
+        <button onClick={() => this.handleActivacion()}>Activar</button>
+        <button onClick={() => this.handleDescativacion()}>Desactivar</button>
       </div>
     )
   }

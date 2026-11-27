@@ -840,3 +840,17 @@ export function agregarDescuento(porcentaje){
     body: JSON.stringify({ porcentaje }),
   })
 }
+
+export function activarDescuento(){
+    return request('/api/descuentos/activar', {
+    method: 'POST',
+    body: JSON.stringify({}),
+  })
+}
+
+export function desactivarDescuento(){
+    return request('/api/descuentos/desactivar', {
+    method: 'POST',
+    body: JSON.stringify({}),
+  })
+}

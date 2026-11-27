@@ -1,0 +1,1 @@
+Me falto la parte de que se vea el descuento en el front, porque modificar el modal actual implica modificar varios archivos jsx que por tema tiempo no llegue, a su vez para no romper esta comentado de como seria la logica del descuento

@@ -267,6 +267,10 @@ async function priceBooking(input, { window, hourlyRateCents }, user, fixed, { i
     if (balance + freed < rewardNeuronas) return fail(409, 'No te alcanzan las neuronas.');
   }
 
+  //const esPrimero = esSuPrimeraClase(user.id, row.teacherId)
+
+
+
   const priceCents = bookingPriceCents({
     hourlyRateCents,
     minutes,
@@ -274,6 +278,11 @@ async function priceBooking(input, { window, hourlyRateCents }, user, fixed, { i
     packTokens,
     rewardType,
   });
+  /*
+  if(esPrimero.length == 0){
+    priceCents = priceCents - (priceCents*0.20) //Aca iria la logica que ya esta hecha de traer el descuento no llegue por tiempo
+  }
+    */
   return { priceCents, rewardNeuronas };
 }
 

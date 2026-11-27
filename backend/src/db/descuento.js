@@ -34,3 +34,19 @@ export async function obtenerDescuento(teacherId) {
     return result.rows[0];
     
 }
+
+export async function desactivarDescuento(profesorId){
+    await getPool().query(
+    `UPDATE users SET descuento_activo = False
+     WHERE id = $1`,
+    [profesorId]
+  );
+}
+
+export async function activarDescuento(profesorId){
+    await getPool().query(
+    `UPDATE users SET descuento_activo = True
+     WHERE id = $1`,
+    [profesorId]
+  );
+}
