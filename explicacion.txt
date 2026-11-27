@@ -1,0 +1,21 @@
+No pude tomar el valor desde el front (perfil) para mandarlo al back para setear el descuento del docente, aun asi la ruta al back funciona si se le pasa un numero y lo setea, validando que sea entre 1 y 99
+
+si se corre:
+docker compose -f docker-compose.dev.yml exec backend node --input-type=module -e "
+import { setFirstClassDiscount } from './src/db/users.js';
+import { closePool } from './src/db/pool.js';
+try { console.log(await setFirstClassDiscount('113636d7-e718-4c3e-a9c8-e5271ac4dec8', '1')); }  
+catch (e) { console.log('ERROR:', e.message); }
+finally { await closePool(); }"
+
+funciona
+
+si se corre:
+docker compose -f docker-compose.dev.yml exec backend node --input-type=module -e "
+import { setFirstClassDiscount } from './src/db/users.js';
+import { closePool } from './src/db/pool.js';
+try { console.log(await setFirstClassDiscount('113636d7-e718-4c3e-a9c8-e5271ac4dec8', '100')); }  
+catch (e) { console.log('ERROR:', e.message); }
+finally { await closePool(); }"
+
+salta error por ser mayor a 100

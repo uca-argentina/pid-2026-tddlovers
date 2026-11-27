@@ -17,7 +17,7 @@ import { getInitials } from '../../utils/user.js'
 import { approvalNotice } from '../../utils/approval.js'
 import { centsToInput, MAX_HOURLY_RATE_CENTS, parseMoney } from '../../utils/rates.js'
 import { MODALITIES } from '../../utils/windows.js'
-import { fetchSubjects, updateProfile } from '../../api/client.js'
+import { fetchSubjects, updateProfile, setDiscount } from '../../api/client.js'
 import AddressesSection from './AddressesSection.jsx'
 import NeuronasSetting from './NeuronasSetting.jsx'
 import './ProfilePage.css'
@@ -120,6 +120,7 @@ class ProfilePage extends Component {
     saving: false,
     saveError: null,
     saved: false,
+    discount: null
   }
 
   componentDidMount() {
@@ -153,6 +154,10 @@ class ProfilePage extends Component {
 
   handleAcceptsRewardsChange = (acceptsRewards) => {
     this.props.onUserChange?.({ ...this.props.user, acceptsRewards })
+  }
+
+  handleDiscountChange = (discount) => {
+    setDiscount(discount)
   }
 
   esDocente() {
@@ -503,7 +508,7 @@ class ProfilePage extends Component {
 
   render() {
     const { user, mobile } = this.props
-    const { telefono, touched, subjectsLoading, subjectsError, saving, saveError, saved } =
+    const { telefono, touched, subjectsLoading, subjectsError, saving, saveError, saved, discount } =
       this.state
 
     if (!user) {
@@ -626,6 +631,15 @@ class ProfilePage extends Component {
               onChange={this.handleAcceptsRewardsChange}
             />
           ) : null}
+          {esDocente ? <p>Porcentaje descuento</p> : null}
+          {esDocente ?( <input
+            type="number"
+            min={1}
+            value={discount}
+            max={99}
+            step={1}
+            onChange={this.handleDiscountChange(discount)}
+          /> ): null}
 
           {/* Un <Link> y no un <button>: así navega solo y de paso no corre
               riesgo de mandar el formulario. El onClick limpia la sesión en

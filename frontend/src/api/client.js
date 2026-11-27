@@ -801,6 +801,13 @@ export function setAcceptsRewards(accepts) {
   })
 }
 
+export function setDiscount(discount) {
+  return request('/api/teachers/me/discount', {
+    method: 'PUT',
+    body: JSON.stringify({ discount }),
+  })
+}
+
 // --- Docentes favoritos del alumno ------------------------------------------------
 // Backend: routes/favorites/index.js (solo alumnos; a otro rol, 403).
 
