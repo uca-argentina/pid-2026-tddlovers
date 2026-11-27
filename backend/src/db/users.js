@@ -230,6 +230,13 @@ export async function setAcceptsRewards(teacherId, accepts) {
   ]);
 }
 
+export async function setFirstClassDiscount(teacherId, disocunt) {
+  await getPool().query(`UPDATE users SET discount = $2 WHERE id = $1`, [
+    teacherId,
+    disocunt,
+  ]);
+}
+
 /**
  * Busca un usuario por email, incluyendo el hash de la contraseña.
  *

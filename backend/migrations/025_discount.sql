@@ -1,0 +1,2 @@
+ALTER TABLE users ADD COLUMN IF NOT EXISTS discount INTEGER DEFAULT 1;
+ALTER TABLE users ADD CONSTRAINT teacher_discount_amount_valid CHECK (discount BETWEEN 1 AND 99);

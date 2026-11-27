@@ -22,7 +22,7 @@ import {
   listTeacherVacations,
 } from '../../db/vacations.js';
 import { VacationRange } from '../../lib/vacations.js';
-import { listTeachers, setAcceptsRewards } from '../../db/users.js';
+import { listTeachers, setAcceptsRewards, setFirstClassDiscount } from '../../db/users.js';
 import { validateWindow } from '../../lib/availabilityWindow.js';
 import { dateRangeProblem } from '../../lib/availabilityExpansion.js';
 import { now, todayIso } from '../../lib/clock.js';
@@ -184,10 +184,20 @@ export default async function teachersRoutes(app) {
     if (typeof accepts !== 'boolean') {
       return reply
         .code(400)
-        .send({ message: 'Falta indicar si aceptás canjes.', fields: { accepts: 'required' } });
+        .send({ message: 'Falta indicar si aceptás canjes.'});
     }
     await setAcceptsRewards(request.user.id, accepts);
     return reply.send({ acceptsRewards: accepts });
+  });
+
+  app.put('/me/discount', write, async (request, reply) => {
+    const discount = request.body?.discount;
+    if (discount > 99 || discount < 1) {
+      return reply
+        .code(400)
+        .send({ message: 'Error, debe ser un numero entre 1 y 99', fields: { accepts: 'required' } });
+    }
+    return reply.send(await setFirstClassDiscount(request.user.id, discount));
   });
 
   /**
