@@ -14,6 +14,7 @@ import packsRoutes from './routes/packs/index.js';
 import favoritesRoutes from './routes/favorites/index.js';
 import homeworkRoutes from './routes/homework/index.js';
 import neuronasRoutes from './routes/neuronas/index.js';
+import descuentosRoutes from './routes/descuento/index.js';
 
 /**
  * Arma la app de Fastify, pero no la levanta: registra el rate limit global,
@@ -102,6 +103,7 @@ export function buildApp(opts = {}) {
   app.register(favoritesRoutes, { prefix: '/api/favorites' });
   app.register(homeworkRoutes, { prefix: '/api/homework' });
   app.register(neuronasRoutes, { prefix: '/api/neuronas' });
+  app.register(descuentosRoutes, { prefix: '/api/descuentos'})
 
   return app;
 }

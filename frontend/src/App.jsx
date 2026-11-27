@@ -15,6 +15,7 @@ import RegisterPage from './pages/Register/RegisterPage.jsx'
 import ReservationsPage from './pages/Reservations/ReservationsPage.jsx'
 import { fetchCurrentUser, logoutAccount } from './api/client.js'
 import { roleOf } from './utils/user.js'
+import DescuentosPage from './pages/Descuentos/DescuentosPage.jsx'
 
 /**
  * Punto de montaje de la app, con rutas de verdad (react-router-dom). La
@@ -168,6 +169,7 @@ class App extends Component {
             <Route path="/neuronas" element={<NeuronasPage viewRole={viewRole} user={user} />} />
             <Route path="/paquetes" element={<PacksPage viewRole={viewRole} user={user} />} />
             <Route path="/favoritos" element={<FavoritesPage viewRole={viewRole} />} />
+            <Route path="/descuentos" element={<DescuentosPage viewRole= {viewRole}/>}/>
             <Route
               path="/disponibilidad"
               element={<AvailabilityPage viewRole={viewRole} user={user} />}

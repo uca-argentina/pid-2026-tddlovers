@@ -832,3 +832,11 @@ export function addFavoriteTeacher(teacherId) {
 export function removeFavoriteTeacher(teacherId) {
   return request(`/api/favorites/${teacherId}`, { method: 'DELETE' })
 }
+
+
+export function agregarDescuento(porcentaje){
+  return request('/api/descuentos/aplicar', {
+    method: 'POST',
+    body: JSON.stringify({ porcentaje }),
+  })
+}
