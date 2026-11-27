@@ -195,6 +195,12 @@ class NavBar extends Component {
                 <span className="navbar-item-label">Favoritos</span>
               </NavLink>
             )}
+            {esDocente ? (
+              <NavLink to="/discounts" className={this.getLinkClass} aria-label="Mis descuentos">
+                <HeartIcon />
+                <span className="navbar-item-label">Descuentos</span>
+              </NavLink>
+            ) : null}
           </nav>
         )}
 

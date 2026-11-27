@@ -524,6 +524,10 @@ export function fetchMyPackOffers() {
   return request('/api/teachers/me/packs')
 }
 
+export function fetchMyDiscountOffers() {
+  return request('/api/teachers/me/discounts')
+}
+
 /**
  * { classCount, classMinutes, priceCents, validityDays }. Devuelve el paquete creado.
  * POST /api/teachers/me/packs -> 201. Backend: routes/teachers/index.js
@@ -536,12 +540,23 @@ export function createPackOffer(offer) {
   })
 }
 
+export function createDiscountOffer(offer) {
+  return request('/api/teachers/me/discounts', {
+    method: 'POST',
+    body: JSON.stringify(offer),
+  })
+}
+
 /**
  * Dejar de ofrecerlo: quien ya lo compró lo sigue usando.
  * DELETE /api/teachers/me/packs/:id -> 204 (null). Backend: routes/teachers/index.js.
  */
 export function deletePackOffer(id) {
   return request(`/api/teachers/me/packs/${id}`, { method: 'DELETE' })
+}
+
+export function deleteDiscountOffer(id) {
+  return request(`/api/teachers/me/discounts/${id}`, { method: 'DELETE' })
 }
 
 /**

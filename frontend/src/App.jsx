@@ -13,6 +13,7 @@ import NeuronasPage from './pages/Neuronas/NeuronasPage.jsx'
 import ProfilePage from './pages/Profile/ProfilePage.jsx'
 import RegisterPage from './pages/Register/RegisterPage.jsx'
 import ReservationsPage from './pages/Reservations/ReservationsPage.jsx'
+import DiscountsPage from './pages/Discounts/DiscountsPage.jsx'
 import { fetchCurrentUser, logoutAccount } from './api/client.js'
 import { roleOf } from './utils/user.js'
 
@@ -167,6 +168,7 @@ class App extends Component {
             <Route path="/tareas" element={<HomeworkPage viewRole={viewRole} />} />
             <Route path="/neuronas" element={<NeuronasPage viewRole={viewRole} user={user} />} />
             <Route path="/paquetes" element={<PacksPage viewRole={viewRole} user={user} />} />
+            <Route path="/discounts" element={<DiscountsPage viewRole={viewRole} user={user} />} />
             <Route path="/favoritos" element={<FavoritesPage viewRole={viewRole} />} />
             <Route
               path="/disponibilidad"

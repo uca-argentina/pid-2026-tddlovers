@@ -14,7 +14,9 @@ import {
 import { validateAddress } from '../../lib/addresses.js';
 import { teacherHasRateFor } from '../../db/rates.js';
 import { createOffer, deactivateOffer, listTeacherOffers } from '../../db/packs.js';
+import { listTeacherDiscounts, createDiscountOffer, deactivateDiscountOffer } from '../../db/discounts.js'
 import { validatePackOffer } from '../../lib/classPacks.js';
+import { validateDiscountOffer } from '../../lib/teacherDiscounts.js'
 import {
   countClassesToCancel,
   createVacation,
@@ -201,6 +203,10 @@ export default async function teachersRoutes(app) {
     return reply.send(await listTeacherOffers(request.user.id));
   });
 
+  app.get('/me/discounts', read, async (request, reply) => {
+    return reply.send(await listTeacherDiscounts(request.user.id));
+  });
+
   /**
    * Ofrecer un paquete. Body: { classCount, classMinutes, priceCents, validityDays }
    * (validatePackOffer). Respuesta: 201 paquete (findOfferById). Errores: 400, 403.
@@ -209,6 +215,12 @@ export default async function teachersRoutes(app) {
     const checked = validatePackOffer(request.body);
     if (!checked.value) return reply.code(400).send(checked);
     return reply.code(201).send(await createOffer(request.user.id, checked.value));
+  });
+
+  app.post('/me/discounts', write, async (request, reply) => {
+    const checked = validateDiscountOffer(request.body);
+    if (!checked.value) return reply.code(400).send(checked);
+    return reply.code(201).send(await createDiscountOffer(request.user.id, checked.value));
   });
 
   /**
@@ -221,6 +233,13 @@ export default async function teachersRoutes(app) {
     const { id } = request.params;
     const done = isUuid(id) && (await deactivateOffer(request.user.id, id));
     if (!done) return reply.code(404).send({ message: 'Ese paquete no existe.' });
+    return reply.code(204).send();
+  });
+
+  app.delete('/me/discounts/:id', write, async (request, reply) => {
+    const { id } = request.params;
+    const done = isUuid(id) && (await deactivateDiscountOffer(request.user.id, id));
+    if (!done) return reply.code(404).send({ message: 'Ese descuento no existe.' });
     return reply.code(204).send();
   });
 
